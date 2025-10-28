@@ -1,0 +1,72 @@
+Comandos Git Bash
+
+- Criar uma Stack no CloudFormation
+
+    aws cloudformation create-stack
+    --stack-name aws-automation-stack
+    --template-body file://templates/stack.yaml
+    --parameters ParameterKey=KeyPairName,ParameterValue=aws_desafio-dio_stack
+    --capabilities CAPABILITY_NAMED_IAM
+    --region us-east-1
+
+OBS: Abrir o Git Bash na pasta do projeto ou informar o caminho no "--template-body file://C:/Users/.../templates/stack.yaml \"
+
+- Key Pair 
+
+    aws ec2 describe-key-pairs --region us-east-1
+
+OBS: Comando para descobrir se há uma par de chaves já criado na região onde irá ser criar a Stack
+
+- Obter uma AMI Válida
+
+    aws ec2 describe-images \
+    --owners amazon \
+    --filters "Name=name,Values=amzn2-ami-hvm-*-x86_64-gp2" \
+    --query 'Images[*].[ImageId,Name]' \
+    --region us-east-1 \
+    --output table
+
+OBS: Este comando serve para obter uma AMI válida que já existe na região onde irá ser criar a Stack 
+    ex. região N. Virgínia (us-east-1)
+
+- Listar as instâncias do tipo “Free Tier eligible”
+
+    aws ec2 describe-instance-types \
+    --filters "Name=free-tier-eligible,Values=true" \
+    --query "InstanceTypes[*].InstanceType" \
+    --region us-east-1
+
+OBS: Este comando serve para obter uma lista de instâncias do tipo “Free Tier eligible” que existem na região
+    ex. região N. Virgínia (us-east-1)
+
+- Criar um Bucker
+
+    aws s3api create-bucket 
+    --bucket bucket-aws-automation
+    --region sa-east-1 
+    --create-bucket-configuration 
+        LocationConstraint=sa-east-1
+
+OBS: Comando para criar um Bucker no S3 com região especificada
+
+- Região padrão
+
+    aws configure set region us-east-1
+
+OBS: Comando para tornar uma região padrão, direcionando automaticamente os comandos sem uma região especificada
+
+- SSH
+
+    ssh -i "aws_desafio-dio_stack.pem" ec2-user@44.193.200.88
+
+OBS: Comando para conectar-se via SSH com a instância EC2
+
+- Instalar o Apache
+
+    sudo yum update -y
+    sudo yum install -y httpd
+    sudo systemctl start httpd
+    sudo systemctl enable httpd
+    echo "<h1>Sucesso, está conectado! </h1>" | sudo tee /var/www/html/index.html   
+
+OBS: Intalação do Apache para conseguir conectar com a VM criada, Amazon Linux 2
